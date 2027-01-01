@@ -1,0 +1,37 @@
+#noxisSleepDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:clamp(20px,5vw,36px);background:#081420f5;color:#f4fbfc;box-shadow:0 12px 70px #000b;font:400 1rem/1.5 Georgia,serif;color-scheme:dark}
+#noxisSleepDialog::backdrop{background:#010509ba}
+#noxisSleepDialog .sleep-face{position:relative;width:min(100%,55dvh,26rem);margin:0 auto .6rem;border-radius:11px;overflow:hidden;background:#080e1a;aspect-ratio:1}
+#noxisSleepDialog .sleep-art{width:100%;height:100%;display:block}
+#noxisSleepDialog .sleep-live-art,#noxisSleepDialog.is-running .sleep-idle-art{display:none}
+#noxisSleepDialog.is-running .sleep-live-art{display:inline}
+#noxisSleepDialog .sleep-close{z-index:1}
+#noxisSleepDialog h2{color:#f0d48e;margin:.2rem 2rem .2rem 0;font-size:clamp(1.45rem,6vw,2.1rem)}
+#noxisSleepDialog p{margin:.4rem 0 .85rem;color:#c5d3dd}
+#noxisSleepDialog .sleep-close{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#f1d796;font-size:1.55rem;cursor:pointer}
+#noxisSleepDialog .sleep-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+#noxisSleepDialog label{display:grid;gap:.22rem;min-width:0;color:#ead19a}
+#noxisSleepDialog input,#noxisSleepDialog .sleep-actions button{min-height:44px;background:#102131;color:#f4fbfc;padding:.45rem .6rem;border:1px solid #4d6976;border-radius:.5rem;font:inherit}
+#noxisSleepDialog input{width:100%;max-width:9rem}
+#noxisSleepDialog .sleep-controls{align-items:end;grid-template-columns:minmax(5rem,9rem) minmax(0,1fr)}
+#noxisSleepDialog .sleep-actions,#noxisSleepDialog .sleep-links{display:flex;flex-wrap:wrap;gap:.45rem .75rem;align-items:center}
+#noxisSleepDialog .sleep-actions button{cursor:pointer}
+#noxisSleepDialog .sleep-actions button:disabled{opacity:.5;cursor:default}
+#noxisSleepStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#noxisSleepDialog .sleep-digital{position:absolute;inset:auto 0 7.85%;display:grid;place-items:center;pointer-events:none}
+#noxisSleepDialog .sleep-count{white-space:nowrap;color:#f5eef9;font:500 clamp(1.05rem,4.4vw,2rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.14em;text-indent:.14em;text-shadow:0 2px 3px #010209,0 0 8px #c5b3e288}
+#noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
+@media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
+
+#noxisSleepDialog{border:0;border-radius:0;background:radial-gradient(ellipse at 42% 42%,rgba(9,24,43,.98),rgba(9,18,33,.93) 68%,rgba(5,12,23,.9)),url('music-nebula.webp') center/cover;box-shadow:none}
+#noxisSleepDialog::backdrop{background:rgba(2,7,17,.57);backdrop-filter:blur(4px)}
+#noxisSleepDialog .sleep-face{border-radius:0;background:transparent}
+#noxisSleepDialog input,#noxisSleepDialog .sleep-actions button{border:0;border-radius:0;background:rgba(29,55,78,.55)}
+#noxisSleepDialog .sleep-actions button:not(:disabled):hover{background:rgba(237,207,137,.12);color:#f1d599}
+#noxisSleepDialog .sleep-actions button:focus-visible,#noxisSleepDialog input:focus-visible{outline:2px solid #bdd8e8;outline-offset:3px}
+
+/* No filled boxes behind the timer controls. */
+#noxisSleepDialog input,#noxisSleepDialog .sleep-actions button{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+#noxisSleepDialog input{padding-left:0;color:#eaf1f6}
+#noxisSleepDialog .sleep-actions button{color:#efd197;padding-inline:.35rem}
+#noxisSleepDialog .sleep-actions button:not(:disabled):hover{background:transparent!important;text-shadow:0 0 11px #efd19788;color:#fff4d6}
+#noxisSleepDialog .sleep-actions button:disabled{color:#8393a2;opacity:.65}

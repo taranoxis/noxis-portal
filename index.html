@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#02080b"><meta name="description" content="NOXIS Univers — a quiet constellation of creative worlds by Tara Noxis."><title>NOXIS UNIVERS · The Birth of a Universe</title><link rel="icon" href="assets/favicon.webp" type="image/webp"><link rel="preload" as="image" href="assets/origin.webp">
+<style>
+:root{color-scheme:dark;--ink:#03080b;--silver:#dce7e6;--teal:#7ad5ce;--muted:#a1b6bb;--violet:#c9a7f4;--gold:#ddbf7c}*{box-sizing:border-box}html{background:var(--ink)}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--silver);font:16px/1.5 system-ui,sans-serif;background:#03080b}button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:6px;border-radius:.2em}#world{min-height:100vh;min-height:100dvh;position:relative;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate;background:#03080b url('assets/space.webp') center/cover no-repeat}#world .seal-stage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:-1;pointer-events:none;transform-origin:center center;transform:translateY(0) scale(1);transition:transform 2.45s cubic-bezier(.2,.72,.28,1),opacity 1s ease;mix-blend-mode:screen;mask-image:radial-gradient(ellipse 52% 43% at center,#000 0%,#000 65%,rgba(0,0,0,.7) 83%,transparent 100%);will-change:transform}#world.ready .seal-stage{transform:translateY(-21vh) scale(.57)}#world.instant .seal-stage{transition:none!important}#world:not(.ready) .top,#world:not(.ready) .bottom,#world:not(.ready) .planet-nav{opacity:0;pointer-events:none}#world.ready .top,#world.ready .bottom{opacity:1;transition:opacity 1.0s ease .9s}#world.ready .planet-nav{opacity:1;transform:translateY(0);transition:opacity 1.25s ease 1.35s,transform 1.25s cubic-bezier(.22,.8,.25,1) 1.35s}#world.instant .top,#world.instant .bottom,#world.instant .planet-nav{transition:none!important}.top{display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(16px,2.4vw,36px) clamp(20px,4vw,64px) 0;gap:12px;z-index:2;opacity:0}.brand{display:flex;flex-direction:column;gap:5px;text-shadow:0 1px 18px #001c23}.brand strong{font:400 clamp(18px,2.2vw,29px)/1.1 Georgia,serif;letter-spacing:.25em;color:#e3e8e4}.brand small{font-size:12px;letter-spacing:.19em;color:#a6c2c1}.digital{display:flex;align-items:center;gap:9px;color:var(--violet);font:400 clamp(12px,1.3vw,16px)/1.2 Georgia,serif;letter-spacing:.13em;min-height:44px;text-shadow:0 0 15px #8f68c9}.digital svg{width:37px;height:32px;overflow:visible;filter:drop-shadow(0 0 6px #b279ee);transition:transform .35s}.digital:hover svg{transform:translateY(-3px) scale(1.07)}.sky{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:440px;padding:0 clamp(20px,4vw,72px);width:100%;isolation:isolate}.planet-nav{width:min(1160px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(8px,2vw,32px);padding:0 0 clamp(30px,10vh,92px);margin:0 auto;opacity:0;transform:translateY(20px);position:relative;min-height:220px}.planet-nav::before{content:"";position:absolute;left:2%;right:2%;height:66%;top:12%;border-top:1px solid #47777425;border-radius:50%;pointer-events:none;z-index:-1;transform:rotate(-2deg)}.worldlink{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:135px;width:100%;min-width:0;text-align:center;padding:8px 0;isolation:isolate;transition:transform .3s ease;text-shadow:0 2px 6px #000,0 0 16px #04191e;position:relative;align-self:start;--orb:clamp(72px,8.5vw,120px);transform:translateY(var(--arc,0px))}.worldlink:hover,.worldlink:focus-visible{transform:translateY(calc(var(--arc,0px) - 5px))}.planet{width:var(--orb);height:var(--orb);position:relative;display:block;flex:none;border-radius:50%;background:#03080b;box-shadow:0 0 18px rgba(111,194,184,.06);animation:drift 9s ease-in-out infinite;animation-delay:var(--delay,0s)}.planet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 0 8px #609cb92b)}.planet::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:inset 0 0 1px #deffff30;pointer-events:none}.worldlink strong{font:400 clamp(15px,1.8vw,22px)/1.15 Georgia,serif;letter-spacing:.045em;color:#edf0e9;white-space:nowrap}.worldlink:hover .planet{box-shadow:0 0 25px #84c6c436}.worldlink.music{--arc:0px;--delay:-1s;--orb:clamp(82px,9vw,125px)}.worldlink.books{--arc:32px;--delay:-3s;--orb:clamp(67px,7vw,98px)}.worldlink.manga{--arc:46px;--delay:-5s;--orb:clamp(72px,7.8vw,110px)}.worldlink.atelier{--arc:46px;--delay:-2s;--orb:clamp(82px,9vw,126px)}.worldlink.academy{--arc:24px;--delay:-6s;--orb:clamp(75px,8.1vw,113px)}.worldlink.entities{--arc:0px;--delay:-4s;--orb:clamp(70px,8vw,110px)}.worldlink.atelier strong{font-size:clamp(13px,1.65vw,19px);color:#e2f5e8;letter-spacing:.08em}.worldlink.academy .planet::before{content:"";position:absolute;z-index:1;left:-13%;right:-13%;top:40%;height:26%;border:5px double #c2a57a96;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 8px #d6bb8530;pointer-events:none;clip-path:polygon(0 52%,100% 52%,100% 100%,0 100%)}.worldlink.academy .planet{isolation:isolate}.worldlink.academy .planet canvas{z-index:0}@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1;padding:8px clamp(20px,4vw,64px) max(16px,env(safe-area-inset-bottom));color:#aec2c3;font-size:13px;opacity:0}.bottom button{min-height:44px;padding:4px 0;color:inherit;letter-spacing:.05em}.bottom button:hover{color:white}.bottom .quiet{display:flex;gap:18px;align-items:center}.prototype{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}.credit{margin:0;color:#a0b7b6;font-size:12px;letter-spacing:.08em}.intro{position:fixed;inset:0;z-index:30;background:#03080b;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease;opacity:1}.intro[hidden]{display:none}.intro.closing{opacity:0;pointer-events:none}.intro video{width:100%;height:100%;object-fit:contain;display:block}.intro-tools{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px clamp(20px,4vw,64px) max(24px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#03080bcc);color:#c3d8d8}.intro-tools span{letter-spacing:.1em;font-size:13px}.intro-tools button{min-height:44px;padding:8px 2px;font-size:15px;color:#dcf6ee}.intro-progress{height:1px;position:absolute;bottom:0;left:0;right:0;background:#133331}.intro-progress span{display:block;width:0;height:100%;background:#83ede1;box-shadow:0 0 10px #83ede1}dialog{border:0;background:radial-gradient(ellipse at center,#091e24,#03090c 68%);color:var(--silver);width:min(600px,calc(100% - 32px));max-height:85dvh;padding:clamp(20px,4vw,42px);border-radius:0;box-shadow:0 12px 90px #000c}dialog::backdrop{background:#010609d9;backdrop-filter:blur(8px)}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-header h2{margin:0;font:400 clamp(26px,4vw,40px) Georgia,serif;letter-spacing:.06em}.panel-close{min-width:44px;min-height:44px;font-size:25px;color:var(--teal);padding:3px}.panel-desc{color:#adbec1;line-height:1.6;margin:1rem 0 1.4rem}.destinations{list-style:none;padding:0;margin:0;display:grid;gap:0}.destinations li a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;min-height:49px;padding:10px 0;color:#dfede6;font-family:Georgia,serif;font-size:18px;transition:color .25s}.destinations li a:hover{color:#90e8d1}.destinations li small{font:12px/1.3 system-ui,sans-serif;color:var(--muted);margin-top:3px}.destinations li+li{border-top:1px solid #93d6d012}.panel-hint{margin-bottom:0;font-size:13px;color:var(--muted)}
+@media (min-width:850px) and (max-height:760px){.sky{min-height:350px}.planet-nav{padding-bottom:30px;min-height:176px}.worldlink{min-height:108px;--orb:clamp(66px,7vw,90px)!important}#world.ready .seal-stage{transform:translateY(-20vh) scale(.58)}}
+@media(max-width:849px){#world{min-height:100dvh;overflow:visible;grid-template-rows:auto 1fr auto}#world .seal-stage{height:100dvh;object-fit:contain}#world.ready .seal-stage{transform:translateY(-24vh) scale(.88)}.top{padding:18px 20px 0;align-items:center}.brand strong{font-size:clamp(14px,4.2vw,22px);letter-spacing:.16em}.brand small{font-size:10px;letter-spacing:.11em}.digital{font-size:11px;gap:5px;letter-spacing:.07em}.digital svg{width:28px;height:27px}.sky{padding:0 14px;min-height:400px;display:flex;align-items:flex-end}.planet-nav{width:min(530px,100%);grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;padding:0 0 16px;min-height:0}.planet-nav::before{display:none}.worldlink{--arc:0px!important;--orb:clamp(68px,16vw,91px)!important;min-height:100px;padding:6px 0}.worldlink strong{font-size:18px;white-space:normal}.worldlink.atelier strong{font-size:15px}.bottom{padding:8px 18px max(16px,env(safe-area-inset-bottom));flex-wrap:wrap;row-gap:0}.bottom .quiet{gap:12px}.credit{display:none}.intro video{object-fit:contain}.intro-tools{padding-inline:18px}.intro-tools span{font-size:11px}.prototype{font-size:10px}}@media(max-width:380px){.top{padding-inline:12px}.brand strong{font-size:14px}.digital{font-size:10px}.worldlink strong{font-size:16px}.worldlink.atelier strong{font-size:14px}.sky{min-height:390px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* The same contained frame retreats while the clip is still playing. */
+#world.intro-active .seal-stage{opacity:0}
+#world .seal-stage{transition:transform 2.45s cubic-bezier(.2,.72,.28,1),opacity .7s ease}
+.intro{transition:opacity .7s ease,background-color 1.15s ease;background-color:#03080b}
+.intro video{transform:translateY(0) scale(1);transform-origin:center center;transition:transform 2.45s cubic-bezier(.2,.72,.28,1);mask-image:radial-gradient(ellipse 52% 43% at center,#000 0%,#000 65%,rgba(0,0,0,.7) 83%,transparent 100%);mix-blend-mode:screen;will-change:transform}
+.intro.late{background-color:transparent;pointer-events:none}.intro.late video{transform:translateY(-21vh) scale(.57)}.intro.late .intro-tools,.intro.late .intro-progress{opacity:0;pointer-events:none;transition:opacity .65s ease}.intro.late .intro-tools button{pointer-events:none}
+/* Fine remnants of the original stellar arms drift behind the planets. */
+.lower-spiral{position:absolute;z-index:-2;pointer-events:none;left:50%;bottom:3.5vh;width:min(1240px,112%);height:45vh;transform:translateX(-50%) scale(.92);opacity:0;transition:opacity 2s ease .4s,transform 2.4s cubic-bezier(.2,.72,.28,1) .4s;mask-image:radial-gradient(ellipse 49% 49% at center,#000 8%,#000 52%,rgba(0,0,0,.75) 73%,transparent 100%);isolation:isolate}
+.lower-spiral::before{display:none!important}
+.lower-spiral canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;mix-blend-mode:screen}
+#world.ready .lower-spiral{opacity:.93;transform:translateX(-50%) scale(1)}#world.instant .lower-spiral{transition:none!important}
+.planet-nav::before{border-top-color:#85bfb52a}.worldlink strong{text-shadow:0 2px 6px #000,0 0 11px #000,0 0 20px #000}
+@media (min-width:850px) and (max-height:760px){.intro.late video{transform:translateY(-20vh) scale(.58)}.lower-spiral{bottom:1.5vh;height:44vh}}
+@media(max-width:849px){.intro.late video{transform:translateY(-24vh) scale(.88)}.lower-spiral{height:45vh;width:150%;bottom:4.5vh}.lower-spiral::before{transform:scaleX(1.5) scaleY(1.05) rotate(-5deg);opacity:.28}.lower-spiral canvas{opacity:.7}.planet-nav{position:relative;z-index:1}}
+@media(prefers-reduced-motion:reduce){.intro video,.lower-spiral{transition:none!important}}
+
+/* Start inside the formation itself, then allow its spiral arms to shed individual grains. */
+#world .seal-stage,.intro video{transition:transform 3.45s cubic-bezier(.27,.58,.36,1),opacity .7s ease}
+#world .lower-spiral{transform:translateX(-50%) scale(.70);transition:opacity 3.15s ease .58s,transform 3.3s cubic-bezier(.24,.62,.34,1) .4s}
+#world.ready .lower-spiral{transform:translateX(-50%) scale(1)}
+#world.ready .planet-nav{transition:opacity .7s ease .2s,transform 1.3s cubic-bezier(.22,.8,.25,1) .2s}
+#world:not(.born) .worldlink{opacity:0;pointer-events:none}
+#world:not(.born) .planet canvas{opacity:0;transform:scale(.06)}
+#world:not(.born) .worldlink strong{opacity:0;transform:translateY(5px)}
+#world.born .worldlink{opacity:1;pointer-events:auto;transition:opacity .6s ease var(--birth-delay,0s),transform .3s ease}
+#world.born .planet canvas{animation:planet-grow 1.5s cubic-bezier(.18,.67,.28,1) var(--birth-delay,0s) both}
+#world.born .worldlink strong{animation:planet-name .8s ease calc(var(--birth-delay,0s) + .75s) both}
+#world.instant .worldlink,#world.instant .planet canvas,#world.instant .worldlink strong{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+#world.instant .worldlink{transform:translateY(var(--arc,0px))!important}
+#world.born .music{--birth-delay:0s}#world.born .books{--birth-delay:.24s}#world.born .manga{--birth-delay:.48s}#world.born .atelier{--birth-delay:.72s}#world.born .academy{--birth-delay:.96s}#world.born .entities{--birth-delay:1.2s}
+@keyframes planet-grow{0%{opacity:0;transform:scale(.06);filter:drop-shadow(0 0 7px #c5f8dd)}32%{opacity:.42;transform:scale(.35);filter:drop-shadow(0 0 8px #9dc9b3)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 8px #609cb92b)}}
+@keyframes planet-name{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.planet .seed-dust{position:absolute;inset:-22%;background:radial-gradient(circle at 17% 36%,#bcf7e8 0 1px,transparent 2px),radial-gradient(circle at 84% 21%,#b5dfd0 0 1px,transparent 2px),radial-gradient(circle at 74% 77%,#e1cca0 0 1px,transparent 2px),radial-gradient(circle at 36% 82%,#e0e9ce 0 1px,transparent 2px),radial-gradient(circle at 21% 76%,#a2e3c9 0 1px,transparent 2px),radial-gradient(circle at 49% 9%,#c0dfbb 0 1px,transparent 2px);opacity:0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 4px #d1f6e1)}
+#world.born .seed-dust{animation:seed-condense 1.6s ease var(--birth-delay,0s) both}#world.instant .seed-dust{animation:none!important;opacity:0!important}
+@keyframes seed-condense{0%{opacity:0;transform:scale(2.3) rotate(-35deg)}24%{opacity:.9}72%{opacity:.7;transform:scale(.7) rotate(25deg)}100%{opacity:0;transform:scale(.2) rotate(45deg)}}
+#arm-flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;mix-blend-mode:screen;opacity:.95}
+@media(prefers-reduced-motion:reduce){#world.born .planet canvas,#world.born .worldlink strong,#world.born .seed-dust{animation:none!important}#world.born .planet canvas,#world.born .worldlink strong{opacity:1;transform:none}#arm-flow{display:none}}
+</style>
+<style id="planet-birth-finishing">.planet{background:transparent!important;box-shadow:none!important}.planet::after{display:none!important}.planet-nav::before{display:none}.worldlink.academy .planet::before{opacity:0}#world.born:not(.instant) .worldlink.academy .planet::before{animation:ring-emerge .55s ease calc(var(--birth-delay,0s) + 1.15s) both}#world.instant .worldlink.academy .planet::before{opacity:1;animation:none} @keyframes ring-emerge{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#world.born .worldlink.academy .planet::before{animation:none;opacity:1}}</style><style>#world.static .worldlink,#world.static .planet canvas,#world.static .worldlink strong{animation:none!important;opacity:1!important;transition:none!important}#world.static .planet canvas,#world.static .worldlink strong{transform:none!important}#world.static .seed-dust{animation:none!important;opacity:0!important}#world.static .worldlink.academy .planet::before{opacity:1!important;animation:none!important}</style><style id="noxis-worlds-v6">.worldlink.academy .planet::before{display:none!important}.planet canvas{filter:drop-shadow(0 0 7px var(--atmo,#69b6cf30));}.worldlink.music{--atmo:#519cde44}.worldlink.books{--atmo:#c9a47132}.worldlink.manga{--atmo:#b15bfa49}.worldlink.atelier{--atmo:#42bfa644}.worldlink.academy{--atmo:#75cddd42}.worldlink.entities{--atmo:#7b80df44}</style><style id="stellar-clouds-v7">
+.stellar-clouds{position:absolute;z-index:-3;pointer-events:none;left:50%;bottom:3.5vh;width:min(1440px,112%);height:45vh;transform:translateX(-50%);background:url('assets/stellar-clouds.webp') center/100% 100% no-repeat;opacity:0;transition:opacity 3s ease .9s;mix-blend-mode:screen;animation:nebula-breath 32s ease-in-out infinite alternate}
+#world.ready .stellar-clouds{opacity:1}#world.instant .stellar-clouds{transition:none!important}
+@keyframes nebula-breath{from{transform:translateX(-50%) translateY(3px) scale(1.015)}to{transform:translateX(-49.3%) translateY(-4px) scale(1.055)}}
+@media(min-width:850px) and (max-height:760px){.stellar-clouds{bottom:1.5vh;height:44vh}}
+@media(max-width:849px){.stellar-clouds{bottom:4.5vh;width:150%;height:45vh}}
+@media(prefers-reduced-motion:reduce){.stellar-clouds{animation:none;transition:none!important}}
+</style><style id="music-constellation-v9">
+#music-world{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;padding:0;border:0;border-radius:0;color:#eaf1f2;background:#020610 url('assets/music-nebula.webp') center/cover no-repeat;box-shadow:none}
+#music-world::backdrop{background:#020610}
+#music-world[open]{animation:cosmic-enter .55s ease both}
+@keyframes cosmic-enter{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.music-content{min-height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:clamp(20px,3vw,42px) clamp(18px,4vw,60px) 18px}
+.music-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;z-index:2;flex:0 0 auto}
+.music-kicker{font:400 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;color:#a6c1d9;text-transform:uppercase;margin:0 0 7px}
+.music-heading{margin:0;font:400 clamp(27px,4.2vw,48px)/1.1 Georgia,serif;letter-spacing:.12em;text-shadow:0 0 32px #548dd9}
+.music-lead{font:400 13px/1.5 system-ui,sans-serif;color:#a7bacd;margin:.5rem 0 0;letter-spacing:.07em}
+.music-back{display:flex;align-items:center;gap:8px;min-height:44px;background:transparent;color:#d0e7f2;font:400 15px Georgia,serif;letter-spacing:.04em}
+.music-back:hover{color:white;text-shadow:0 0 12px #9edbff}
+.music-map{flex:1 1 auto;min-height:560px;position:relative;margin:0 auto;width:min(1350px,100%);isolation:isolate}
+.music-map::before{content:"";position:absolute;inset:8% 7%;background:radial-gradient(ellipse at 38% 38%,#4978c21e,transparent 58%),radial-gradient(ellipse at 68% 63%,#b28ad31a,transparent 60%);pointer-events:none;z-index:-1}
+.music-orbits{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7;filter:drop-shadow(0 0 6px #9dd5ff52)}
+.music-albums{list-style:none;padding:0;margin:0;position:absolute;inset:0}
+.music-albums li{position:absolute;left:var(--x);top:var(--y);width:clamp(138px,17vw,195px);transform:translate(-50%,-50%);text-align:center}
+.album-portal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;gap:4px;position:relative;color:#edf0fb;font:400 clamp(13px,1.42vw,18px)/1.2 Georgia,serif;letter-spacing:.025em;text-shadow:0 2px 6px #000,0 0 20px #000;transition:color .25s,transform .35s}
+.album-portal:hover,.album-portal:focus-visible{color:#fff3c9;transform:translateY(-5px)}
+.album-art{width:clamp(76px,9vw,132px);height:clamp(76px,9vw,132px);position:relative;display:grid;place-items:center;isolation:isolate;animation:album-float 8s ease-in-out infinite alternate;animation-delay:var(--phase)}
+.album-art::before{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(ellipse, #9dd3ff37 0%, #7287d021 36%,transparent 73%);filter:blur(4px);opacity:.85}
+.album-art::after{content:"";position:absolute;bottom:1%;right:4%;width:4px;height:4px;border-radius:50%;background:#fff7d6;box-shadow:0 0 5px 2px #c4e0ff,0 0 20px 4px #a0bcfa70;animation:star-glint 5s ease-in-out infinite alternate;animation-delay:var(--phase)}
+.album-art img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;display:block;mask-image:radial-gradient(ellipse 66% 64% at center,#000 39%,rgba(0,0,0,.98) 66%,rgba(0,0,0,.25) 88%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 66% 64% at center,#000 39%,rgba(0,0,0,.98) 66%,rgba(0,0,0,.25) 88%,transparent 100%);filter:drop-shadow(0 0 8px #9dcaff22)}
+.album-art img[hidden]{display:none!important}.album-name{display:block;min-height:32px;max-width:100%}
+.album-portal:hover .album-art::before{opacity:1;background:radial-gradient(ellipse,#c1d0ff64,transparent 72%)}
+@keyframes album-float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes star-glint{from{opacity:.35}to{opacity:1}}
+.music-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(16px,5vw,55px);z-index:2;flex:none;padding:5px 0 2px}
+.music-tools a,.music-tools button{font:400 14px/1.2 Georgia,serif;min-height:44px;display:flex;align-items:center;gap:7px;letter-spacing:.06em;color:#bed3e5;text-shadow:0 0 12px #5272c7}
+.music-tools a:hover,.music-tools button:hover{color:white}.music-tools a::before,.music-tools button::before{content:"✧";color:#adc7ec;font-size:17px}
+@media(min-width:850px) and (max-height:750px){.music-map{min-height:500px}.album-art{width:clamp(70px,8.4vw,100px);height:clamp(70px,8.4vw,100px)}.music-content{padding-top:18px}}
+@media(max-width:849px){.music-content{padding:21px 14px 14px}.music-map{min-height:0;margin-top:24px;width:min(620px,100%)}.music-orbits{display:none}.music-albums{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4px;padding-bottom:15px}.music-albums li{position:relative;left:auto;top:auto;width:auto;transform:none}.music-albums li:nth-child(even){transform:translateY(13px)}.album-art{width:clamp(90px,22vw,132px);height:clamp(90px,22vw,132px)}.album-portal{font-size:clamp(14px,4vw,18px)}.music-tools{margin-top:16px;gap:12px 20px}.music-back{font-size:14px}.music-lead{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#music-world[open],.album-art,.album-art::after{animation:none!important}}
+</style><style id="music-expansion-v10">
+.constellation-pages{display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:.07em;color:#bed3e5;font:13px Georgia,serif;min-height:44px}
+.constellation-pages[hidden],.constellation-pages button[hidden]{display:none!important}.constellation-pages button{padding:10px 6px;min-height:44px}.constellation-pages button:disabled{opacity:.3;cursor:default}
+.album-name small{display:block;color:#a9c5d9;font:11px/1.35 system-ui,sans-serif;letter-spacing:.06em;margin-top:3px}
+.album-portal.bar-portal .album-art{width:clamp(115px,13vw,179px);height:clamp(76px,9vw,132px)}
+@media(max-width:849px){.album-portal.bar-portal .album-art{width:clamp(110px,29vw,160px);height:clamp(90px,22vw,132px)}.constellation-pages{font-size:11px;gap:4px}}
+</style><style id="music-thread-motion-v11">@media(prefers-reduced-motion:reduce){.music-thread-glints{display:none!important}}</style><link rel="stylesheet" href="assets/noxis-eq.css?v=1"><link rel="stylesheet" href="assets/music-eq-theme.css?v=13"><script defer src="assets/noxis-eq.js?v=1"></script><link rel="stylesheet" href="assets/music-sleep-theme.css?v=15"><script defer src="assets/noxis-sleep-global.js?v=3"></script><style id="noxis-origin-typography-v28">
+@font-face{font-family:"NOXIS Orbit";src:url("assets/noxis-raleway.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+#world{--noxis-display:"NOXIS Orbit","Segoe UI",sans-serif}
+#world .brand strong{font-family:var(--noxis-display);font-weight:400;font-size:clamp(17px,1.9vw,25px);line-height:1.15;letter-spacing:.24em;color:#dceeea;text-shadow:0 0 16px #91e2d844,0 1px 5px #000}
+#world .brand small{font-weight:400;font-size:11px;letter-spacing:.24em;color:#a6c4c0}
+#world .digital{font-family:var(--noxis-display);font-weight:400;font-size:clamp(13px,1.25vw,16px);letter-spacing:.16em;color:#d9b8ff;text-shadow:0 0 13px #b58aff45}
+#world .worldlink{--label:#e3f3ec;--label-glow:#89bdb247;gap:12px}
+#world .worldlink strong{font-family:var(--noxis-display);font-size:clamp(14px,1.28vw,17px);font-weight:400;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--label);text-shadow:0 1px 5px #000,0 0 9px var(--label-glow),0 0 19px var(--label-glow);transition:color .25s ease,text-shadow .25s ease}
+#world .worldlink.music{--label:#dcd8c2;--label-glow:#a5c9ff80}
+#world .worldlink.books{--label:#f2dbb9;--label-glow:#c9a56780}
+#world .worldlink.manga{--label:#e6c6fb;--label-glow:#b975ee80}
+#world .worldlink.atelier{--label:#cbe9d6;--label-glow:#87d0a480}
+#world .worldlink.academy{--label:#d5efff;--label-glow:#80c8e880}
+#world .worldlink.entities{--label:#e5ddfa;--label-glow:#a596ef80}
+#world .worldlink.atelier strong{font-size:clamp(13px,1.16vw,16px);letter-spacing:.14em}
+#world .worldlink:hover strong,#world .worldlink:focus-visible strong{color:#fff;text-shadow:0 1px 6px #000,0 0 20px var(--label-glow),0 0 9px var(--label-glow)}
+#world .bottom button{font-family:var(--noxis-display);font-size:13px;font-weight:400;letter-spacing:.055em;color:#b5cbc7}
+#world .credit{font-family:var(--noxis-display);font-size:14px;font-weight:400;letter-spacing:.16em;color:#b6cec8}
+@media(max-width:849px){#world .brand strong{font-size:clamp(15px,3.8vw,22px);letter-spacing:.15em}#world .brand small{font-size:10px;letter-spacing:.14em}#world .digital{font-size:clamp(11px,3vw,15px);letter-spacing:.03em}#world .worldlink{gap:9px}#world .worldlink strong{font-size:14px;letter-spacing:.13em}#world .worldlink.atelier strong{font-size:13px;letter-spacing:.07em}#world .bottom button{font-size:12px}}
+@media(max-width:380px){#world .brand strong{font-size:14px;letter-spacing:.10em}#world .digital{font-size:11px;letter-spacing:.01em}#world .worldlink strong{font-size:13px;letter-spacing:.11em}#world .worldlink.atelier strong{font-size:12px;letter-spacing:.05em}}
+</style>
+<style id="noxis-stellar-symbols-v30">
+#world .worldlink{gap:9px}
+#world .worldlink strong,#world .worldlink.atelier strong{font-size:clamp(13px,1.3vw,17px);letter-spacing:.15em;line-height:1.2;font-weight:400;text-transform:uppercase}
+@media(min-width:850px) and (hover:hover) and (pointer:fine){#world .worldlink strong,#world .worldlink.atelier strong{visibility:hidden}#world .worldlink:hover strong,#world .worldlink:focus-visible strong{visibility:visible;text-shadow:0 0 12px var(--label-glow),0 0 22px var(--label-glow),0 2px 6px #000}}
+#panel{font-family:"NOXIS Orbit","Segoe UI",sans-serif;background:radial-gradient(ellipse at center,#091e24d9 0%,#051017bc 44%,#03090c00 78%);width:min(700px,calc(100% - 24px));padding:clamp(22px,5vw,58px);box-shadow:none;border:0;text-shadow:0 2px 6px #000;--panel-glow:#b8d5d4}
+#panel[data-world="manga"]{--panel-glow:#d6b3f5}
+#panel[data-world="academy"]{--panel-glow:#c7e6fb}
+#panel::backdrop{background:#010609a1;backdrop-filter:blur(4px)}
+#panel .panel-header{justify-content:center;position:relative;gap:12px}
+#panel-emblem{display:block;color:var(--panel-glow);width:38px;height:38px;filter:drop-shadow(0 0 9px var(--panel-glow))}
+#panel-emblem svg{width:100%;height:100%}
+#panel .panel-header h2{font:400 18px/1.3 "NOXIS Orbit","Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--panel-glow)}
+#panel .panel-close{position:absolute;right:0;top:-3px}
+#panel .panel-desc{text-align:center;font-size:14px;color:#c5d5d8;margin:14px 0 27px}
+#panel .destinations{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}
+#panel .destinations li{border:0;min-width:0}
+#panel .destinations li a{align-items:center;text-align:center;gap:12px;padding:12px 4px;min-height:130px;font-family:"NOXIS Orbit","Segoe UI",sans-serif;color:#e3edf0;overflow-wrap:anywhere}
+#panel .destination-symbol{width:64px;height:64px;color:var(--panel-glow);filter:drop-shadow(0 0 10px var(--panel-glow));transition:filter .25s ease,transform .25s ease}
+#panel .destination-symbol svg{width:100%;height:100%}
+#panel .destinations a:hover .destination-symbol,#panel .destinations a:focus-visible .destination-symbol{filter:drop-shadow(0 0 16px var(--panel-glow));transform:scale(1.07)}
+#panel .destination-label{display:flex;flex-direction:column;align-items:center;gap:7px}
+#panel .destination-title{font-size:15px;line-height:1.35;letter-spacing:.045em;font-weight:400}
+#panel .destinations small{font-size:12px;line-height:1.4;color:#bccdd2;margin:0}
+#panel .panel-hint{text-align:center}
+@media(max-width:849px){#world .worldlink{gap:7px}#world .worldlink strong,#world .worldlink.atelier strong{font-size:12px;visibility:visible;letter-spacing:.09em}}
+@media(max-width:430px){#panel .destinations{grid-template-columns:1fr;gap:12px}#panel .destinations li a{min-height:104px;gap:8px}#panel .destination-symbol{width:50px;height:50px}#panel .panel-header h2{font-size:16px;letter-spacing:.12em}}
+</style>
+<style id="noxis-nebula-v30">
+/* Preserve the actual planet textures and their orbit; add depth behind them. */
+#world::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-5;background:url("assets/music-nebula.webp") center/cover no-repeat;mix-blend-mode:screen;filter:brightness(1.7) saturate(1.18);opacity:0;transition:opacity 2s ease}
+#world.ready::before{opacity:.94}
+#world::after{content:"";position:absolute;inset:18% 0 0;pointer-events:none;z-index:-4;background:url("assets/books-nebula.webp") center/cover no-repeat;mix-blend-mode:screen;filter:brightness(1.7) saturate(1.15);mask-image:radial-gradient(ellipse 66% 56% at 25% 63%,#000 0%,#000b 45%,transparent 100%);opacity:0;transition:opacity 2.8s ease}
+#world.ready::after{opacity:.77}
+#world .stellar-clouds{height:52vh;bottom:2vh;filter:brightness(1.35) saturate(1.12)}
+@media(max-width:849px){#world::before{background-position:center center}#world::after{inset:22% 0 0;mask-image:radial-gradient(ellipse 95% 56% at 20% 65%,#000 0%,#0009 48%,transparent 100%)}#world .stellar-clouds{height:55vh;bottom:1.5vh}}
+@media(prefers-reduced-motion:reduce){#world::before,#world::after{transition:none!important}}
+</style>
+<style id="noxis-nebula-depth-v31">
+/* Foreground cloud filaments cross the planet silhouettes, not their click targets. */
+#world .planet-nav::after{content:"";position:absolute;inset:-1% -7% 20%;z-index:5;pointer-events:none;
+background:url("assets/music-nebula.webp") center 66%/105% 160% no-repeat;
+mask-image:
+radial-gradient(ellipse 23% 36% at 11% 61%,#000 2%,#000b 45%,transparent 100%),
+radial-gradient(ellipse 25% 35% at 38% 36%,#000 2%,#000a 42%,transparent 100%),
+radial-gradient(ellipse 24% 40% at 61% 73%,#000 8%,#000c 42%,transparent 100%),
+radial-gradient(ellipse 23% 34% at 85% 43%,#000 2%,#000a 40%,transparent 100%);
+mix-blend-mode:screen;filter:brightness(2.8) saturate(1.05);opacity:0;transform:translateX(-1.5%);transition:opacity 1.8s ease;animation:foreground-nebula-drift 23s ease-in-out infinite alternate}
+#world.ready.born .planet-nav::after{opacity:.94}
+#world.instant .planet-nav::after{transition:none!important}
+@keyframes foreground-nebula-drift{from{transform:translateX(-1.5%) translateY(2px) scale(1.01)}to{transform:translateX(1.5%) translateY(-4px) scale(1.04)}}
+@media(min-width:850px) and (max-height:760px){#world .planet-nav::after{inset:-4% -7% 14%}}
+@media(max-width:849px){#world .planet-nav::after{inset:0 -4% 5%;background-size:150% 150%;mask-image:radial-gradient(ellipse 61% 15% at 40% 22%,#000 0%,#0009 48%,transparent 100%),radial-gradient(ellipse 61% 15% at 58% 64%,#000 0%,#0009 48%,transparent 100%);opacity:0}#world.ready.born .planet-nav::after{opacity:.8}}
+@media(prefers-reduced-motion:reduce){#world .planet-nav::after{animation:none;transition:none!important}}
+</style>
+<style id="noxis-fantasy-cosmos-v33">
+/* The cover-like setting is an original artwork; the six worlds remain live 3D canvases. */
+#world::before{background:url("assets/fantasy-cosmos-v33.webp") center center/cover no-repeat;mix-blend-mode:normal;filter:none;opacity:0}
+#world.ready::before{opacity:1}
+#world::after{background:url("assets/music-nebula.webp") center/cover no-repeat;mix-blend-mode:screen;filter:brightness(.85);mask-image:radial-gradient(ellipse 66% 40% at 50% 70%,#000 0%,#000a 48%,transparent 100%);opacity:0}
+#world.ready::after{opacity:.52}
+#world .stellar-clouds{filter:brightness(.8);height:45vh}
+#world .lower-spiral{opacity:0}#world.ready .lower-spiral{opacity:.70}
+#world .planet-nav::after{filter:brightness(1.75) saturate(1.03)}
+#world.ready.born .planet-nav::after{opacity:.70}
+#world .top{padding-bottom:10px}
+#world .top .brand strong,#world .digital span,#world .bottom button,#world .credit,#world .prototype{text-shadow:0 2px 6px #000,0 0 14px #000}
+#world .top .brand strong{color:#e4eeea}
+#world .bottom{background:linear-gradient(to top,#02080b55,transparent)}
+@media(min-width:850px){
+  #world .planet-nav{width:min(1160px,100%);padding-bottom:clamp(48px,12vh,115px)}
+  #world .worldlink.music{--arc:clamp(-118px,-10.8vh,-58px);--orb:clamp(84px,9vw,136px)}
+  #world .worldlink.books{--arc:clamp(-44px,-3.3vh,-20px);--orb:clamp(63px,6.6vw,93px)}
+  #world .worldlink.manga{--arc:22px;--orb:clamp(76px,8vw,112px)}
+  #world .worldlink.atelier{--arc:6px;--orb:clamp(86px,9vw,136px)}
+  #world .worldlink.academy{--arc:clamp(-46px,-4.7vh,-22px);--orb:clamp(71px,7vw,100px)}
+  #world .worldlink.entities{--arc:clamp(-127px,-12vh,-66px);--orb:clamp(74px,7.7vw,115px)}
+}
+@media(min-width:850px) and (max-height:760px){#world .planet-nav{padding-bottom:48px}#world .worldlink.music{--arc:-68px}#world .worldlink.entities{--arc:-75px}}
+@media(max-width:849px){#world::before{background-position:49% center}#world::after{opacity:0}#world.ready::after{opacity:.62}#world .planet-nav{padding-bottom:24px}}
+</style>
+<style id="noxis-chaos-v34">
+/* An irregular constellation: independent positions, scale, and atmosphere, never a row. */
+@media(min-width:850px){
+#world .planet-nav{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;display:block;margin:0}
+#world .worldlink{position:absolute;--hit-width:clamp(124px,13vw,178px);--arc:0px;left:calc(var(--orbit-x) - var(--hit-width)/2);top:calc(var(--orbit-y) - var(--orb)/2);width:var(--hit-width);min-height:0;gap:12px;padding:4px 0;align-items:center}
+#world .worldlink.music{--orbit-x:14%;--orbit-y:60%;--arc:0px;--orb:clamp(100px,10.6vw,148px)}
+#world .worldlink.books{--orbit-x:32%;--orbit-y:80%;--arc:0px;--orb:clamp(68px,7vw,100px)}
+#world .worldlink.manga{--orbit-x:75%;--orbit-y:39%;--arc:0px;--orb:clamp(80px,8.9vw,124px)}
+#world .worldlink.atelier{--orbit-x:60%;--orbit-y:75%;--arc:0px;--orb:clamp(100px,11vw,154px)}
+#world .worldlink.academy{--orbit-x:87%;--orbit-y:68%;--arc:0px;--orb:clamp(72px,7.7vw,110px)}
+#world .worldlink.entities{--orbit-x:22%;--orbit-y:26%;--arc:0px;--orb:clamp(68px,7.7vw,110px)}
+#world .planet-nav::after{inset:27% -5% 1%;mask-image:radial-gradient(ellipse 32% 28% at 15% 50%,#000 0%,#0009 42%,transparent 100%),radial-gradient(ellipse 30% 23% at 64% 72%,#000 0%,#000b 41%,transparent 100%),radial-gradient(ellipse 25% 35% at 87% 45%,#000 0%,#000a 42%,transparent 100%)}
+#world .worldlink .planet::after{display:block!important;content:"";position:absolute;inset:-12% -25% -22%;z-index:3;pointer-events:none;border-radius:0;box-shadow:none;background:url("assets/music-nebula.webp") 50% 68%/165% 165% no-repeat;mask-image:radial-gradient(ellipse 53% 26% at 52% 64%,#000b 0%,#0008 40%,transparent 100%);mix-blend-mode:screen;opacity:.67;filter:brightness(1.35);transform:rotate(-9deg)}
+#world:not(.born) .worldlink .planet::after{opacity:0}
+#world .worldlink.books .planet::after,#world .worldlink.entities .planet::after{transform:rotate(21deg);opacity:.52}
+#world .worldlink.manga .planet::after{transform:rotate(-23deg)}
+}
+@media(min-width:850px) and (max-height:760px){#world .worldlink{--hit-width:clamp(100px,12vw,150px)}#world .worldlink.music,#world .worldlink.atelier{--orb:clamp(84px,9vw,110px)!important}#world .worldlink.books,#world .worldlink.entities{--orb:clamp(59px,7vw,88px)!important}#world .worldlink.manga,#world .worldlink.academy{--orb:clamp(68px,7vw,95px)!important}#world .worldlink.entities{--orbit-y:22%}#world .worldlink.manga{--orbit-y:27%}#world .worldlink.books{--orbit-y:82%}}
+@media(max-width:849px){#world .planet-nav{column-gap:5px;row-gap:16px;padding-bottom:24px}#world .worldlink{align-self:center;gap:6px;min-height:106px}#world .worldlink.music{--orb:clamp(74px,18vw,97px)!important;--arc:-6px!important}#world .worldlink.books{--orb:clamp(60px,14vw,82px)!important;--arc:12px!important}#world .worldlink.manga{--orb:clamp(70px,17vw,92px)!important;--arc:-9px!important}#world .worldlink.atelier{--orb:clamp(78px,19vw,100px)!important;--arc:3px!important}#world .worldlink.academy{--orb:clamp(65px,15vw,86px)!important;--arc:-12px!important}#world .worldlink.entities{--orb:clamp(63px,15vw,84px)!important;--arc:7px!important}}
+</style>
+<style id="noxis-seal-glints-v35">
+#world #seal-travel-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;mix-blend-mode:screen;opacity:0;transform-origin:center center;transform:translateY(0) scale(1);transition:transform 3.45s cubic-bezier(.27,.58,.36,1),opacity .9s ease;will-change:transform,opacity}
+#world.ready #seal-travel-lights{transform:translateY(-21vh) scale(.57)}
+#world.ready.born:not(.intro-active) #seal-travel-lights{opacity:1}
+#world.instant #seal-travel-lights{transition:none!important}
+#world.intro-active #seal-travel-lights{opacity:0}
+@media(min-width:850px) and (max-height:760px){#world.ready #seal-travel-lights{transform:translateY(-20vh) scale(.58)}}
+@media(max-width:849px){#world #seal-travel-lights{height:100dvh}#world.ready #seal-travel-lights{transform:translateY(-24vh) scale(.88)}}
+@media(prefers-reduced-motion:reduce){#world #seal-travel-lights{display:none!important}}
+</style>
+<style id="noxis-golden-filaments-v38">
+/* Pin glints to the painted golden ribbons, behind the navigable worlds. */
+#world #golden-filament-lights{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:-3;mix-blend-mode:screen;opacity:.90}
+#world:not(.ready) #golden-filament-lights{opacity:0}
+@media(prefers-reduced-motion:reduce){#world #golden-filament-lights{display:none!important}}
+</style>
+</head>
+<body>
+<main id="world" class="instant static ready born"><svg id="golden-filament-lights" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="filament-glow"><stop offset="0" stop-color="#fffdf3" stop-opacity=".95"/><stop offset=".18" stop-color="#fff2b7" stop-opacity=".80"/><stop offset=".47" stop-color="#ffd178" stop-opacity=".31"/><stop offset="1" stop-color="#e9b55e" stop-opacity="0"/></radialGradient><path id="manga-ribbon" d="M 1516 169 C 1468 177 1445 187 1428 196 C 1378 223 1347 240 1318 274 C 1283 307 1250 339 1204 364 C 1175 395 1145 410 1112 424 C 1082 437 1050 443 1029 447 C 986 457 953 469 927 486" fill="none"/><path id="left-celestial-ribbon" d="M 346 0 C 304 28 282 60 281 111 C 282 149 265 173 253 182 C 216 202 186 234 183 263 C 182 284 204 306 245 326 C 271 341 289 363 309 383" fill="none"/><path id="left-middle-ribbon" d="M 63 474 C 129 435 209 435 289 451 C 346 459 389 476 428 485 C 516 512 600 532 681 560 C 718 578 742 586 748 588" fill="none"/><path id="lower-celestial-ribbon" d="M 396 734 C 414 686 466 654 532 647 C 589 633 629 636 674 650 C 744 675 793 715 850 737 C 908 767 965 784 1021 795 C 1081 809 1161 811 1222 799 C 1300 782 1341 746 1389 696 C 1453 625 1492 589 1539 550 C 1581 518 1623 500 1672 484" fill="none"/><path id="lower-inner-ribbon" d="M 830 730 C 891 753 958 764 1010 745 C 1070 725 1153 735 1212 704 C 1285 674 1350 658 1402 628 C 1450 599 1502 561 1544 535" fill="none"/><path id="top-right-ribbon" d="M 1145 0 C 1207 20 1232 36 1272 58 C 1317 83 1365 87 1371 119 C 1376 149 1355 175 1328 195" fill="none"/></defs><g opacity="0"><circle r="10.4" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="13.5s" begin="-1.4s" repeatCount="indefinite" calcMode="paced"><mpath href="#manga-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="13.5s" begin="-1.4s" repeatCount="indefinite"/></g><g opacity="0"><circle r="13.2" fill="url(#filament-glow)"/><circle r="1.9" fill="#fff5ce"/><animateMotion dur="13.5s" begin="-5.7s" repeatCount="indefinite" calcMode="paced"><mpath href="#manga-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="13.5s" begin="-5.7s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="2.3" fill="#fff5ce"/><animateMotion dur="13.5s" begin="-10.1s" repeatCount="indefinite" calcMode="paced"><mpath href="#manga-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="13.5s" begin="-10.1s" repeatCount="indefinite"/></g><g opacity="0"><circle r="13.2" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="16.2s" begin="-2.8s" repeatCount="indefinite" calcMode="paced"><mpath href="#left-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="16.2s" begin="-2.8s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="1.9" fill="#fff5ce"/><animateMotion dur="16.2s" begin="-10.7s" repeatCount="indefinite" calcMode="paced"><mpath href="#left-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="16.2s" begin="-10.7s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="18.8s" begin="-4.3s" repeatCount="indefinite" calcMode="paced"><mpath href="#left-middle-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="18.8s" begin="-4.3s" repeatCount="indefinite"/></g><g opacity="0"><circle r="10.4" fill="url(#filament-glow)"/><circle r="1.9" fill="#fff5ce"/><animateMotion dur="18.8s" begin="-13.1s" repeatCount="indefinite" calcMode="paced"><mpath href="#left-middle-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="18.8s" begin="-13.1s" repeatCount="indefinite"/></g><g opacity="0"><circle r="10.4" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="22.6s" begin="-1.6s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="22.6s" begin="-1.6s" repeatCount="indefinite"/></g><g opacity="0"><circle r="13.2" fill="url(#filament-glow)"/><circle r="1.9" fill="#fff5ce"/><animateMotion dur="22.6s" begin="-7.3s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="22.6s" begin="-7.3s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="2.3" fill="#fff5ce"/><animateMotion dur="22.6s" begin="-13.4s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="22.6s" begin="-13.4s" repeatCount="indefinite"/></g><g opacity="0"><circle r="10.4" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="22.6s" begin="-19.2s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-celestial-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="22.6s" begin="-19.2s" repeatCount="indefinite"/></g><g opacity="0"><circle r="13.2" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="15.8s" begin="-4.0s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-inner-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="15.8s" begin="-4.0s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="1.9" fill="#fff5ce"/><animateMotion dur="15.8s" begin="-11.3s" repeatCount="indefinite" calcMode="paced"><mpath href="#lower-inner-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="15.8s" begin="-11.3s" repeatCount="indefinite"/></g><g opacity="0"><circle r="16.0" fill="url(#filament-glow)"/><circle r="1.5" fill="#fff5ce"/><animateMotion dur="12.4s" begin="-6.2s" repeatCount="indefinite" calcMode="paced"><mpath href="#top-right-ribbon"/></animateMotion><animate attributeName="opacity" values="0;.85;.43;1;.58;.83;0" keyTimes="0;.12;.28;.44;.62;.85;1" dur="12.4s" begin="-6.2s" repeatCount="indefinite"/></g></svg><div class="stellar-clouds" aria-hidden="true"></div><canvas id="arm-flow" width="960" height="640" aria-hidden="true"></canvas><div class="lower-spiral" aria-hidden="true"><canvas id="spiral-dust" width="960" height="360"></canvas></div><img class="seal-stage" src="assets/origin.webp" alt="The NOXIS sigil born from a spiral of stars"><svg id="seal-travel-lights" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><radialGradient id="seal-cool-halo"><stop offset="0" stop-color="#f8ffff" stop-opacity=".87"/><stop offset=".20" stop-color="#8ef8f1" stop-opacity=".7"/><stop offset=".52" stop-color="#65d9e3" stop-opacity=".23"/><stop offset="1" stop-color="#65d9e3" stop-opacity="0"/></radialGradient><radialGradient id="seal-warm-halo"><stop offset="0" stop-color="#fff" stop-opacity=".94"/><stop offset=".25" stop-color="#ffe4a9" stop-opacity=".74"/><stop offset=".55" stop-color="#eab36d" stop-opacity=".22"/><stop offset="1" stop-color="#eab36d" stop-opacity="0"/></radialGradient><path id="seal-light-circle" d="M 835 279 A 163 150 0 1 1 835 579 A 163 150 0 1 1 835 279" fill="none"/><path id="seal-light-supper" d="M 955 189 C 927 110 873 101 835 103 C 762 104 720 140 725 182 C 727 218 778 224 829 230 C 961 248 1055 321 1088 444 C 1096 481 1091 514 1072 545" fill="none"/><path id="seal-light-slower" d="M 665 428 C 609 439 573 500 587 548 C 605 610 705 654 799 668 C 835 673 845 625 889 629 C 959 631 987 681 956 715 C 920 760 863 770 835 757 C 780 761 743 743 726 715" fill="none"/><path id="seal-light-n" d="M 552 158 L 619 212 L 618 426 M 620 427 L 622 601 L 552 694" fill="none"/><path id="seal-light-x" d="M 753 347 Q 791 373 835 428 L 927 512" fill="none"/><path id="seal-light-i" d="M 835 156 L 835 284 L 835 428 L 835 575 L 836 674 L 835 758" fill="none"/><path id="seal-light-orbit" d="M 493 428 C 512 254 645 122 803 89 C 1000 63 1160 258 1170 420" fill="none"/></defs><g class="seal-glint" opacity="0"><circle r="18.6" fill="url(#seal-cool-halo)"/><circle r="2.3" fill="#f3ffff" opacity=".92"/><animateMotion dur="8.9s" begin="-1.7s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-circle"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="8.9s" begin="-1.7s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="17.1" fill="url(#seal-warm-halo)"/><circle r="2.1" fill="#f3ffff" opacity=".92"/><animateMotion dur="11.4s" begin="-5.0s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-supper"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="11.4s" begin="-5.0s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="18.6" fill="url(#seal-cool-halo)"/><circle r="2.3" fill="#f3ffff" opacity=".92"/><animateMotion dur="12.6s" begin="-7.2s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-slower"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="12.6s" begin="-7.2s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="15.5" fill="url(#seal-cool-halo)"/><circle r="2.0" fill="#f3ffff" opacity=".92"/><animateMotion dur="10.7s" begin="-2.5s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-n"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="10.7s" begin="-2.5s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="17.1" fill="url(#seal-warm-halo)"/><circle r="2.1" fill="#f3ffff" opacity=".92"/><animateMotion dur="5.9s" begin="-2.0s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-x"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="5.9s" begin="-2.0s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="15.5" fill="url(#seal-cool-halo)"/><circle r="2.0" fill="#f3ffff" opacity=".92"/><animateMotion dur="10.2s" begin="-4.0s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-i"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="10.2s" begin="-4.0s" repeatCount="indefinite"/></g><g class="seal-glint" opacity="0"><circle r="14.0" fill="url(#seal-warm-halo)"/><circle r="1.8" fill="#f3ffff" opacity=".92"/><animateMotion dur="14.3s" begin="-8.6s" repeatCount="indefinite" calcMode="paced"><mpath href="#seal-light-orbit"/></animateMotion><animate attributeName="opacity" values="0;.88;.62;.96;.7;0" keyTimes="0;.11;.35;.59;.86;1" dur="14.3s" begin="-8.6s" repeatCount="indefinite"/></g></svg>
+<header class="top"><div class="brand"><strong>NOXIS UNIVERS</strong><small>TARA NOXIS</small></div><a class="digital" href="https://taranoxis.github.io/noxis-digital/" aria-label="NOXIS Digital"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#a884d533" stroke="currentColor" stroke-width="1.25" d="M20.9 18C17 3 2-1 2 9c0 8 8 13 18 11C10 20 9 31 16 32c5 0 5-10 5-12m.2-2C25 3 40-1 40 9c0 8-8 13-18 11 10 0 11 11 4 12-5 0-5-10-5-12"/><path fill="none" stroke="currentColor" stroke-width="1" d="M21 13V27m0-14-4-7m4 7 4-7M5 8l15 11m17-11L22 19"/></svg><span>NOXIS DIGITAL</span></a></header>
+<section class="sky" aria-label="Choose a world"><nav class="planet-nav" aria-label="NOXIS worlds">
+<a class="worldlink music" aria-label="Music" href="https://taranoxis.github.io/noxis-music/"><span class="planet" aria-hidden="true"><canvas data-planet="music" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>Music</strong></a>
+<a class="worldlink books" aria-label="Books" href="https://taranoxis.github.io/tara-noxis-books/"><span class="planet" aria-hidden="true"><canvas data-planet="books" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>Books</strong></a>
+<a class="worldlink manga" aria-label="Manga" href="https://taranoxis.github.io/noxis-manga/"><span class="planet" aria-hidden="true"><canvas data-planet="manga" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>Manga</strong></a>
+<a class="worldlink atelier" aria-label="NOXIS Atelier" href="https://taranoxis.github.io/noxis-atelier/"><span class="planet" aria-hidden="true"><canvas data-planet="atelier" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>NOXIS Atelier</strong></a>
+<a class="worldlink academy" aria-label="Academy" href="https://taranoxis.github.io/noxis-academy/"><span class="planet" aria-hidden="true"><canvas data-planet="academy" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>Academy</strong></a>
+<a class="worldlink entities" aria-label="Entities" href="https://taranoxis.github.io/noxis-entities/"><span class="planet" aria-hidden="true"><canvas data-planet="entities" width="192" height="192"></canvas><span class="seed-dust"></span></span><strong>Entities</strong></a>
+</nav></section>
+<footer class="bottom"><div class="quiet"><button data-world="guestbook">Guestbook</button></div><p class="credit">The Voice Behind the Universe</p><span class="prototype">© Tara Noxis</span></footer>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-header"><span id="panel-emblem" aria-hidden="true"></span><h2 id="panel-title"></h2><button class="panel-close" aria-label="Close" type="button" id="close-panel">×</button></div><p class="panel-desc" id="panel-desc"></p><ul class="destinations" id="destinations"></ul><p class="panel-hint" id="panel-hint"></p></dialog>
+<button type="button" id="noxisSleepCard" hidden aria-controls="noxisSleepDialog">Sleep Timer</button><dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
+  <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
+  <div class="sleep-face">
+    <svg class="sleep-art" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+      <defs>
+        <image id="noxisSleepSource" data-clock-src="assets/noxis-sigil-original.webp" width="1254" height="1254"/>
+        <clipPath id="noxisSleepHourCut"><path d="M183 339 Q306 389 412 405 L447 446 551 532 554 545 Q448 508 391 499 L356 498 315 442 269 397Z"/></clipPath>
+        <clipPath id="noxisSleepMinuteCut"><path d="M695 518 Q790 433 868 401 Q930 390 1159 282 Q982 377 914 427 Q870 458 796 482 L697 532Z"/></clipPath>
+        <clipPath id="noxisSleepSecondCut"><path d="M622 674 L630 674 630 740 640 772 630 798 630 874 635 883 630 889 627 964 623 889 618 883 623 874 623 798 614 772 623 740Z"/></clipPath>
+        <clipPath id="noxisSleepDigitsCut"><rect x="520" y="1098" width="216" height="59" rx="8"/></clipPath>
+        <image id="noxisSleepClean" data-clock-src="assets/noxis-sigil-clean.webp" width="1254" height="1254"/>
+      </defs>
+      <g class="sleep-idle-art">
+        <use href="#noxisSleepSource"/>
+        <use href="#noxisSleepClean" clip-path="url(#noxisSleepDigitsCut)"/>
+      </g>
+      <g class="sleep-live-art">
+        <use href="#noxisSleepClean"/>
+        <g id="noxisSleepHourHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepHourCut)"/></g>
+        <g id="noxisSleepMinuteHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepMinuteCut)"/></g>
+        <g id="noxisSleepSecondHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepSecondCut)"/></g>
+      </g>
+    </svg>
+    <div class="sleep-digital"><span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span></div>
+  </div>
+  <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
+  <p>Set a time for reading, listening or just browsing. When it ends, NOXIS pauses. You can continue where you left off.</p>
+  <form id="noxisSleepForm" class="sleep-controls">
+    <label>Minutes
+      <input id="noxisSleepMinutes" type="number" inputmode="numeric" min="1" max="720" step="1" value="30" required>
+    </label>
+    <div class="sleep-actions">
+      <button type="submit">Start timer</button>
+      <button type="button" id="noxisSleepCancel" disabled>Turn off</button>
+    </div>
+  </form>
+  <div id="noxisSleepStatus" role="status"></div>
+</dialog><dialog id="music-world" aria-labelledby="music-title"><section class="music-content"><header class="music-head"><div><p class="music-kicker">NOXIS UNIVERS · TARA NOXIS</p><h2 class="music-heading" id="music-title">Music</h2><p class="music-lead">A constellation of sound. Choose your world.</p></div><button id="music-back" class="music-back" type="button">← NOXIS Univers</button></header><div class="music-map"><svg class="music-orbits" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cosmic-trail"><stop offset="0" stop-color="#57d4da" stop-opacity=".04"/><stop offset=".23" stop-color="#a1b7ff" stop-opacity=".5"/><stop offset=".52" stop-color="#d0bbf9" stop-opacity=".13"/><stop offset=".8" stop-color="#b2ceec" stop-opacity=".4"/><stop offset="1" stop-color="#e1c98b" stop-opacity=".04"/></linearGradient><radialGradient id="thread-spark-blue"><stop offset="0" stop-color="#f6ffff" stop-opacity=".85"/><stop offset=".23" stop-color="#b5e8ff" stop-opacity=".62"/><stop offset=".56" stop-color="#84bfff" stop-opacity=".23"/><stop offset="1" stop-color="#84bfff" stop-opacity="0"/></radialGradient><radialGradient id="thread-spark-gold"><stop offset="0" stop-color="#fffce7" stop-opacity=".9"/><stop offset=".25" stop-color="#fff0bd" stop-opacity=".65"/><stop offset=".62" stop-color="#e6c58e" stop-opacity=".18"/><stop offset="1" stop-color="#e6c58e" stop-opacity="0"/></radialGradient></defs><path id="music-thread-main" d="M75 132 C220 8 358 38 520 132 S827 23 890 258 C957 394 703 291 660 282 S410 247 400 258 S130 304 120 312 Q104 482 220 492 T450 456 T700 498 T920 474" fill="none" stroke="url(#cosmic-trail)" stroke-width="1.15" stroke-dasharray="2 7"/><path id="music-thread-cross" d="M100 500 Q360 300 500 315 T955 150" fill="none" stroke="url(#cosmic-trail)" stroke-width=".8" opacity=".34"/><g class="music-thread-glints"><g class="travelling-glint"><animateMotion dur="40s" begin="-1s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-main"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="3.30s" begin="0.0s" repeatCount="indefinite"/><circle r="6.20" fill="url(#thread-spark-blue)"/><circle r="2.00" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="40s" begin="-8s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-main"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="3.67s" begin="-0.7s" repeatCount="indefinite"/><circle r="4.50" fill="url(#thread-spark-gold)"/><circle r="1.45" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="40s" begin="-17s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-main"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="4.04s" begin="-1.4s" repeatCount="indefinite"/><circle r="5.12" fill="url(#thread-spark-blue)"/><circle r="1.65" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="40s" begin="-27s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-main"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="4.41s" begin="-2.1s" repeatCount="indefinite"/><circle r="6.20" fill="url(#thread-spark-blue)"/><circle r="2.00" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="40s" begin="-35s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-main"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="4.78s" begin="-2.8s" repeatCount="indefinite"/><circle r="4.65" fill="url(#thread-spark-gold)"/><circle r="1.50" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="19s" begin="-2s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-cross"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="5.15s" begin="-3.5s" repeatCount="indefinite"/><circle r="5.27" fill="url(#thread-spark-gold)"/><circle r="1.70" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g><g class="travelling-glint"><animateMotion dur="19s" begin="-12s" repeatCount="indefinite" calcMode="paced"><mpath href="#music-thread-cross"/></animateMotion><g><animate attributeName="opacity" values=".65;1;.72;1;.65" dur="5.52s" begin="-4.2s" repeatCount="indefinite"/><circle r="4.50" fill="url(#thread-spark-blue)"/><circle r="1.45" fill="#f3faff" opacity=".92"/><path d="M-3.5 0H3.5 M0 -3.5V3.5" stroke="#d8efff" stroke-width=".55" opacity=".65"/></g></g></g></svg><ul class="music-albums" id="music-albums" aria-label="Album constellations"></ul></div><nav class="constellation-pages" id="constellation-pages" aria-label="Album constellations" hidden><button type="button" id="music-prev">← Previous constellation</button><span id="music-page" aria-live="polite"></span><button type="button" id="music-next">Next constellation →</button></nav><nav class="music-tools" id="music-tools" aria-label="Music tools"></nav></section></dialog><script>
+'use strict';const u='https://taranoxis.github.io/noxis-univers-web/';const catalog={music:{title:'Music',desc:'Enter a musical world by Tara Noxis.',links:[['The Heart Remembers','https://the-heart-remembers-noxis-stage.taranoxis-author.chatgpt.site/'],['The Whisper of My Soul','https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/'],['Nebunia inimii',u+'nebunia-inimii/'],['Mein Leben ist ein Kabarett',u+'kabarett/'],['Jenseits der Worte',u+'jenseits-der-worte/'],['GENESIS',u+'genesis/'],['Questions to the Universe',u+'projects/questions-to-the-universe/noxis-constellation-web.html'],['The Voice Behind the Shadows',u+'tara-noxis/'],['NOXIS Blues Bar',u+'blues-bar/','After Midnight · Garage inside'],['Vocea Libertății',u+'sanctuar/'],['Wild Wels West',u+'wild-wels-west/'],['Playlists','https://taranoxis.github.io/noxis-music/playlists/'],['NOXIS Equalizer',u+'?open=equalizer','Original sound controls'],['Sleep Timer',u+'?open=sleep-timer','Original NOXIS timer']]},manga:{title:'Manga',desc:'Stories, original music and illustrated worlds.',links:[['THE QUESTION OF THE UNIVERSE','https://taranoxis.github.io/noxis-manga/manga/questions/','Volume One · 8 chapters · Read free'],['HAOS NOXIS · The Laptop Blues',u+'blues-bar/garage/','The garage · Manga preview and music']]},academy:{title:'Academy',desc:'Explore the worlds of knowledge.',links:[['NOXIS Academy','https://taranoxis.github.io/noxis-academy/academy/','IT and AI learning'],['NOXIS Legal Academy · AR_ON','https://taranoxis.github.io/noxis-academy/academy/legal/','Legal education']]},entities:{title:'NOXIS Entities',desc:'Meet the family and explore its stories.',links:[['Meet the Universe',u+'#noxis-entities','Original NOXIS identity gallery'],['NOXIS Archives',u+'archives/','Official identity records'],['NOXIS BBQ · Where’s the Mustard?!',u+'projects/noxis-bbq/','The NOXIS family story']]},guestbook:{title:'Guestbook',desc:'Read or leave a message in the existing NOXIS guestbook.',links:[['Open the NOXIS Guestbook',u+'?legacy=1','Select Guestbook to read or leave a message']],hint:'The existing moderated guestbook opens on the original NOXIS site.'}};
+const stellarGlyphs={"manga": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 5h30v30H5zM5 19l30-6M21 16v19\"/><path d=\"M10 10h8m-8 4h5M10 25h5m-5 4h7M25 25l5 4-5 3\"/></svg>", "academy": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 5l16 8-16 8-16-8 16-8zm-11 13v10c6 5 16 5 22 0V18m5-5v12\"/><circle cx=\"36\" cy=\"27\" r=\"1.5\"/></svg>", "guestbook": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 7h30v22H16l-7 6v-6H5zM11 13h18m-18 6h13\"/></svg>", "entities": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 6l12 10-5 15H13L8 16 20 6zm0 0v13m-12-3l12 3 12-3m-12 3l-7 12m7-12l7 12\"/><circle cx=\"20\" cy=\"6\" r=\"2\"/><circle cx=\"8\" cy=\"16\" r=\"2\"/><circle cx=\"32\" cy=\"16\" r=\"2\"/><circle cx=\"13\" cy=\"31\" r=\"2\"/><circle cx=\"27\" cy=\"31\" r=\"2\"/><circle cx=\"20\" cy=\"19\" r=\"2.5\"/></svg>", "question": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"20\" cy=\"20\" r=\"13\"/><ellipse cx=\"20\" cy=\"20\" rx=\"19\" ry=\"7\" transform=\"rotate(-32 20 20)\"/><path d=\"M16 16c0-5 9-5 9 0 0 3-5 3-5 7m0 4h.1\"/></svg>", "laptop": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 7h24v20H8zM8 27l-5 6h34l-5-6M16 30h8\"/><path d=\"M13 18l4-4-4-4m9 10h6\"/></svg>", "legal": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 5v29M9 34h22M7 12h26M8 12l-5 11h10L8 12zm24 0l-5 11h10L32 12z\"/><path d=\"M3 23c2 4 8 4 10 0m14 0c2 4 8 4 10 0\"/></svg>", "books": "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 10C14 6 8 7 4 9v23c5-2 11-2 16 2 5-4 11-4 16-2V9c-4-2-10-3-16 1zm0 0v24M8 13c3-.5 6 .2 8 1.5M24 14.5c2-1.3 5-2 8-1.5\"/></svg>"};const panel=document.getElementById('panel'),list=document.getElementById('destinations');let previous=null;function openWorld(name,trigger){if(name==='music'){openMusic(trigger);return}const data=catalog[name];if(!data)return;previous=trigger;panel.dataset.world=name;document.getElementById('panel-emblem').innerHTML=stellarGlyphs[name]||stellarGlyphs.books;document.getElementById('panel-title').textContent=data.title;document.getElementById('panel-desc').textContent=data.desc;document.getElementById('panel-hint').textContent=data.hint||'';list.replaceChildren();for(const [i,[title,url,detail]] of data.links.entries()){const li=document.createElement('li'),a=document.createElement('a');a.href=url;const icon=document.createElement('span');icon.className='destination-symbol';icon.setAttribute('aria-hidden','true');icon.innerHTML=stellarGlyphs[name==='manga'?(i===0?'question':'laptop'):name==='academy'?(i===0?'academy':'legal'):name]||stellarGlyphs.books;const label=document.createElement('span');label.className='destination-label';const titleSpan=document.createElement('span');titleSpan.className='destination-title';titleSpan.textContent=title;label.append(titleSpan);if(detail){const small=document.createElement('small');small.textContent=detail;label.append(small)}a.append(icon,label);li.append(a);list.append(li)}panel.showModal();document.getElementById('close-panel').focus()};document.querySelectorAll('[data-world]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.world==='entities'){location.href='https://taranoxis.github.io/noxis-entities/';return}if(['music','manga','academy'].includes(btn.dataset.world)){location.href='https://taranoxis.github.io/noxis-'+btn.dataset.world+'/';return}openWorld(btn.dataset.world,btn)}));document.getElementById('close-panel').onclick=()=>panel.close();panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});panel.addEventListener('close',()=>previous?.focus());
+// A scalable constellation: each new album needs one record. At most twelve occupy one sky.
+const musicWorld=document.getElementById('music-world'),musicAlbums=document.getElementById('music-albums'),musicTools=document.getElementById('music-tools');
+const releases=[
+ ['The Heart Remembers','https://the-heart-remembers-noxis-stage.taranoxis-author.chatgpt.site/','https://the-heart-remembers-noxis-stage.taranoxis-author.chatgpt.site/assets/album.webp'],
+ ['The Whisper of My Soul','https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/','https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/aproape/01-butterfly-original.png'],
+ ['Nebunia inimii',u+'nebunia-inimii/',u+'nebunia-inimii/portal.webp'],
+ ['Mein Leben ist ein Kabarett',u+'kabarett/',u+'kabarett/portal.webp'],
+ ['Jenseits der Worte',u+'jenseits-der-worte/','https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png'],
+ ['GENESIS',u+'genesis/',u+'assets/genesis-cover-original.png'],
+ ['Questions to the Universe',u+'projects/questions-to-the-universe/noxis-constellation-web.html',u+'projects/questions-to-the-universe/assets/entrance-cover.webp'],
+ ['The Voice Behind the Shadows',u+'tara-noxis/',u+'tara-noxis/assets/shadows/album-cover.webp'],
+ ['NOXIS Blues Bar',u+'blues-bar/',u+'blues-bar/assets/images/bar.webp','After Midnight · Garage inside'],
+ ['Vocea Libertății',u+'sanctuar/',u+'sanctuar/assets/entry.webp'],
+ ['Wild Wels West',u+'wild-wels-west/',u+'wild-wels-west/assets/backgrounds/cover-official-card.jpg']
+];
+const PAGE_SIZE=12;
+const constellationPositions=[[14,19],[34,12],[53,22],[78,15],[89,43],[66,47],[40,43],[12,52],[22,82],[45,76],[70,83],[89,79]];
+function positionsFor(count){
+ if(count===1)return [[50,45]];
+ if(count===2)return [[32,43],[68,50]];
+ if(count<=6)return Array.from({length:count},(_,i)=>{const a=-Math.PI*.78+2*Math.PI*i/count;return [50+31*Math.cos(a),50+31*Math.sin(a)]});
+ if(count===11)return [...constellationPositions.slice(0,9),[58,79],[86,82]];
+ return constellationPositions.slice(0,count);
+}
+let musicPrevious=null,musicPage=0;
+const pageCount=()=>Math.max(1,Math.ceil(releases.length/PAGE_SIZE));
+function renderMusicPage(page){
+ musicPage=Math.min(Math.max(0,page),pageCount()-1);
+ const records=releases.slice(musicPage*PAGE_SIZE,(musicPage+1)*PAGE_SIZE),positions=positionsFor(records.length);
+ musicAlbums.replaceChildren();
+ records.forEach(([title,url,cover,caption],i)=>{
+  const li=document.createElement('li');li.style.setProperty('--x',positions[i][0]+'%');li.style.setProperty('--y',positions[i][1]+'%');li.style.setProperty('--phase',(-i*.71)+'s');
+  const a=document.createElement('a');a.href=url;a.className='album-portal'+(caption?' bar-portal':'');
+  const art=document.createElement('span');art.className='album-art';
+  const img=document.createElement('img');img.src=cover;img.alt='';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true});art.append(img);
+  const name=document.createElement('span');name.className='album-name';name.textContent=title;
+  if(caption){const sub=document.createElement('small');sub.textContent=caption;name.append(sub)}
+  a.append(art,name);li.append(a);musicAlbums.append(li);
+ });
+ const pager=document.getElementById('constellation-pages');pager.hidden=pageCount()<2;
+ document.getElementById('music-page').textContent=(musicPage+1)+' / '+pageCount();
+ document.getElementById('music-prev').disabled=musicPage===0;
+ document.getElementById('music-next').disabled=musicPage===pageCount()-1;
+}
+function openMusic(trigger){
+ musicPrevious=trigger;
+ if(!musicTools.children.length){
+  for(const [title,url] of catalog.music.links.filter(([title])=>['Playlists','NOXIS Equalizer','Sleep Timer'].includes(title))){const a=document.createElement(title==='NOXIS Equalizer'||title==='Sleep Timer'?'button':'a');if(title==='NOXIS Equalizer'){a.type='button';a.setAttribute('data-noxis-eq-open','');a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','noxisEqDialog')}else if(title==='Sleep Timer'){a.type='button';a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','noxisSleepDialog');a.id='music-sleep-tool';a.addEventListener('click',()=>document.getElementById('noxisSleepCard').click())}else a.href=url;a.textContent=title;musicTools.append(a)}
+ }
+ renderMusicPage(0);
+ musicWorld.showModal();document.getElementById('music-back').focus();
+}
+document.getElementById('music-prev').onclick=()=>renderMusicPage(musicPage-1);
+document.getElementById('music-next').onclick=()=>renderMusicPage(musicPage+1);
+document.getElementById('music-back').onclick=()=>musicWorld.close();
+musicWorld.addEventListener('close',()=>musicPrevious?.focus());
+const world=document.getElementById('world');
+const filamentLayer=document.getElementById('golden-filament-lights');
+function alignFilaments(){
+ const w=world.clientWidth,h=world.clientHeight;
+ if(!w||!h)return;
+ const scale=Math.max(w/1672,h/941),vw=w/scale,vh=h/scale;
+ const x=(1672-vw)*(matchMedia('(max-width:849px)').matches?.49:.5),y=(941-vh)*.5;
+ filamentLayer.setAttribute('viewBox',`${x} ${y} ${vw} ${vh}`);
+}
+alignFilaments();
+if(typeof ResizeObserver==='function')new ResizeObserver(alignFilaments).observe(world);
+window.addEventListener('resize',alignFilaments,{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let flowStart=null;
+world.inert=false;
+requestAnimationFrame(()=>requestAnimationFrame(()=>world.classList.remove('instant')));
+// Transfer fine grains from two arms of the original vortex into a dispersed stellar field.
+const flow=document.getElementById('arm-flow'),fc=flow.getContext('2d'),FW=960,FH=640;let fs=402;function fr(){fs=(1664525*fs+1013904223)>>>0;return fs/4294967296}const flowPoints=[];for(let i=0;i<1800;i++){const radius=.15+.85*fr(),arm=i%2,angle=arm*Math.PI+radius*5.9+(fr()+fr()-1)*.36,delay=fr()*1.08,speed=.8+fr()*.7,glint=fr(),warm=fr()<.24,drop=(fr()+fr()-1)*.12;flowPoints.push([radius,angle,delay,speed,glint,warm,drop])}const easeFlow=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};function flowFrame(t){fc.clearRect(0,0,FW,FH);if(flowStart!==null&&!reduced.matches){const e=(t-flowStart)/1000;if(e>5.3){flowStart=null}else if(e>=0){const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()];for(const p of flowPoints){if(e<p[2])continue;const q=easeFlow((e-p[2])/(2.85+p[3]*.28));const r=p[0],theta=p[1]+q*2.35;const moveX=Math.cos(p[1])*r*FW*.27,moveY=Math.sin(p[1])*r*FH*.19;const startX=FW*.5+moveX,startY=FH*.45+moveY;const targetX=FW*.5+Math.cos(theta)*r*FW*.44,targetY=FH*.72+FH*.08*Math.sin(p[4]*25+p[1]*.7)+p[6]*FH*.45;const arc=Math.sin(Math.PI*q);const xx=startX+(targetX-startX)*q+Math.sin(theta)*FW*.10*arc,yy=startY+(targetY-startY)*q+FH*p[6]*arc;const a=easeFlow((e-p[2])/.32)*(1-easeFlow((q-.76)/.24));if(a<.05)continue;const strong=a*p[4]>.43;const k=(p[5]?2:0)+(strong?1:0);const size=strong?1.5:.85;paths[k].rect(xx,yy,size,size)}const colors=['rgba(92,185,182,.24)','rgba(163,244,235,.72)','rgba(189,156,103,.24)','rgba(237,214,162,.67)'];for(let i=0;i<paths.length;i++){fc.fillStyle=colors[i];fc.fill(paths[i])}}}requestAnimationFrame(flowFrame)}requestAnimationFrame(flowFrame);
+// The leftover grains settle into a loose field, not a second galaxy.
+const dustCanvas=document.getElementById('spiral-dust'),dustCtx=dustCanvas.getContext('2d'),DW=960,DH=360;
+let seed=731;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const dustPoints=[];
+for(let i=0;i<1650;i++){
+ const x=.025+.95*random(), y=.16+.64*random(), z=random(), glitter=random(), hue=random()<.19?1:0;
+ // Gentle irregular wisps, with open space between them and no spiral center.
+ const wisp=.48+.10*Math.sin(x*9.5+1.3)+.055*Math.sin(x*22);
+ const py=i%4===0?y:wisp+(random()+random()-1)*.27;
+ dustPoints.push([x,py,z,glitter,hue,random()*Math.PI*2]);
+}
+const dustColors=['rgba(105,188,190,.15)','rgba(138,225,222,.32)','rgba(202,249,240,.62)','rgba(198,166,107,.16)','rgba(234,197,124,.32)','rgba(255,230,173,.58)'];
+let dustLast=0;
+function drawDust(t){
+ dustCtx.clearRect(0,0,DW,DH);
+ const paths=Array.from({length:6},()=>new Path2D());
+ for(const p of dustPoints){
+  const [x,y,z,glitter,hue,phase]=p, drift=2+5*z;
+  const xx=DW*x+Math.sin(t*.035+phase)*drift, yy=DH*y+Math.cos(t*.029+phase)*drift*.7;
+  const bright=glitter*(.87+.13*Math.sin(t*.6+phase))*(.8+.2*z);
+  let bucket=bright>.72?2:bright>.38?1:0;bucket+=hue*3;
+  const size=(.45+bright*.75)*(.8+.55*z);
+  paths[bucket].rect(xx,yy,size,size);
+ }
+ for(let i=0;i<paths.length;i++){dustCtx.fillStyle=dustColors[i];dustCtx.fill(paths[i])}
+}
+function dustLoop(t){if(world.classList.contains('ready')&&!document.hidden&&(!reduced.matches||dustLast===0)&&t-dustLast>58){dustLast=t;drawDust(t/1000)}requestAnimationFrame(dustLoop)}requestAnimationFrame(dustLoop);
+// Six distinct, shaded spheres. Texture longitudes advance rather than spinning the canvas or label.
+const N=192,TW=1024,TH=512,R=N*.475;const maps=[],canvasPixels=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+.5-N/2)/R,Y=(j+.5-N/2)/R,r2=X*X+Y*Y;if(r2>1)continue;const Z=Math.sqrt(1-r2),u=(Math.atan2(X,Z)/(2*Math.PI)+.5)*TW,v=(Math.asin(Y)/Math.PI+.5)*TH,light=Math.max(0,X*(-.65)+Y*(-.42)+Z*.63),shade=.13+.99*Math.pow(light,.83),edge=Math.pow(1-Z,5.6)*(.09+.92*light),alpha=Math.min(255,Math.round((1-Math.sqrt(r2))*R*255));canvasPixels.push([4*(j*N+i),u,Math.max(0,Math.min(TH-1,Math.floor(v))),shade,edge,alpha]);}
+const speeds={music:14,books:9,manga:12,atelier:10,academy:13,entities:11};const offsets={music:0,books:274,manga:582,atelier:436,academy:658,entities:156};for(const canvas of document.querySelectorAll('canvas[data-planet]')){const name=canvas.dataset.planet,ctx=canvas.getContext('2d',{alpha:true});const img=new Image();img.onload=()=>{const tex=document.createElement('canvas');tex.width=TW;tex.height=TH;const tc=tex.getContext('2d');tc.drawImage(img,0,0,TW,TH);const data=tc.getImageData(0,0,TW,TH).data;const buffer=ctx.createImageData(N,N);maps.push({ctx,data,buffer,name});paint(maps[maps.length-1],0)};img.src='assets/planet-cinema-'+name+'.webp';}
+const rimColors={music:[95,182,250],books:[228,186,128],manga:[187,106,255],atelier:[98,233,191],academy:[151,237,255],entities:[127,157,255]};
+function paint(p,time){
+ const shift=offsets[p.name]+time*speeds[p.name],out=p.buffer.data,tex=p.data,rim=rimColors[p.name];
+ for(let k=0;k<canvasPixels.length;k++){
+  const a=canvasPixels[k],idx=a[0],tx=((a[1]+shift)|0)&(TW-1),ti=4*(a[2]*TW+tx);
+  const sh=a[3],e=a[4];
+  out[idx]=Math.min(255,tex[ti]*sh+e*rim[0]);
+  out[idx+1]=Math.min(255,tex[ti+1]*sh+e*rim[1]);
+  out[idx+2]=Math.min(255,tex[ti+2]*sh+e*rim[2]);out[idx+3]=a[5]
+ }
+ p.ctx.putImageData(p.buffer,0,0)
+}
+let last=0;function spin(t){if(!document.hidden&&!reduced.matches&&world.classList.contains('ready')&&t-last>66){last=t;for(const p of maps)paint(p,t/1000)}requestAnimationFrame(spin)}requestAnimationFrame(spin);
+
+
+const gateWorld=new URLSearchParams(location.search).get('world');
+if(['manga','academy'].includes(gateWorld)){
+ const launchGate=()=>{if(world.classList.contains('ready')&&!panel.open){openWorld(gateWorld,document.querySelector('[data-world="'+gateWorld+'"]'));gateObserver.disconnect()}};
+ const gateObserver=new MutationObserver(launchGate);gateObserver.observe(world,{attributes:true,attributeFilter:['class']});requestAnimationFrame(launchGate);
+}
+if(new URLSearchParams(location.search).get('world')==='music'){
+ const launch=()=>{if(world.classList.contains('ready')&&!musicWorld.open){openMusic(document.querySelector('[data-world="music"]'));observer.disconnect();const tool=new URLSearchParams(location.search).get('tool');if(tool==='sleep')document.getElementById('music-sleep-tool')?.click();else if(tool==='equalizer')musicTools.querySelector('[data-noxis-eq-open]')?.click()}};
+ const observer=new MutationObserver(launch);observer.observe(world,{attributes:true,attributeFilter:['class']});requestAnimationFrame(launch);
+}
+</script><script type="module" src="assets/noxis-home-sleep.mjs?v=7"></script></body></html>

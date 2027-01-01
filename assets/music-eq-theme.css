@@ -1,0 +1,14 @@
+
+/* Music equalizer — same nebula and colors, original signal processor untouched. */
+#noxisEqDialog{border:0;border-radius:0;background:radial-gradient(ellipse at 42% 42%,rgba(9,24,43,.98),rgba(9,18,33,.93) 68%,rgba(5,12,23,.9)),url('music-nebula.webp') center/cover;box-shadow:none;color:#eef3f6}
+#noxisEqDialog::backdrop{background:rgba(2,7,17,.57);backdrop-filter:blur(4px)}
+#noxisEqDialog .neq-head p{color:#c3d7e8}
+#noxisEqDialog .neq-grid{stroke:#bed6e43b}
+#noxisEqDialog .neq-curve{stroke:#c0e0e9}
+#noxisEqDialog #neqViolet stop:first-child{stop-color:#b9c9d6;stop-opacity:.38}
+#noxisEqDialog #neqViolet stop:last-child{stop-color:#758aa7}
+#noxisEqDialog .neq-star{fill:#fff0c3;stroke:#9b7b47;filter:drop-shadow(0 0 4px #efd1a3)}
+#noxisEqDialog .neq-band input,#noxisEqDialog .neq-toggle input{accent-color:#aecdda}
+#noxisEqDialog .neq-presets button[aria-pressed=true]{color:#fff3d4;text-decoration-color:#efd197;text-shadow:0 0 8px #efd19766}
+#noxisEqDialog .neq-toggle,#noxisEqDialog .neq-band{color:#e0eaf2}
+#noxisEqDialog .neq-note,#noxisEqDialog .neq-resetline small{color:#bfceda}
